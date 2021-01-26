@@ -25,5 +25,8 @@ void LoadImage()
     bird = loadImage(buffer[1]);
     ground = loadImage(buffer[2]);
     pipe = loadImage(buffer[3]);
-
+    restart = loadImage(buffer[4]);
+    score = loadImage(buffer[5]);
 }
+
+#endif

@@ -11,6 +11,8 @@
 #include "callback.h"
 #include "loadimage.h"
 
+#define print blitAlphaImageToScreen
+
 using namespace std;
 
 PSP_MODULE_INFO("Chrome Dinosaur", 0, 1, 1);
