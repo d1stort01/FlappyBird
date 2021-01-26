@@ -6,17 +6,10 @@
 #include <pspgum.h>
 #include <stdio.h>
 #include <png.h>
-#include <string>
-#include <stdlib.h>
-#include <vector>
-#include <string.h>
-#include <iostream>
-#include <stdlib.h>
-#include <time.h>
-#include "framebuffer.h"
 #include "graphics.h"
 
 #include "callback.h"
+#include "loadimage.h"
 
 using namespace std;
 
@@ -31,5 +24,6 @@ int main(int argc, char *argv[])
     pspDebugScreenInit();
 
     sceKernelSleepThread();
+
     return 0;
 }
