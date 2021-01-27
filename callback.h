@@ -13,6 +13,7 @@ int exit_callback(void)
     sceKernelExitGame();
     return 0;
 }
+
 void CallbackThread(void *arg)
 {
     int cbid;
@@ -20,6 +21,7 @@ void CallbackThread(void *arg)
     sceKernelRegisterExitCallback(cbid);
     sceKernelSleepThreadCB();
 }
+
 int SetupCallbacks(void)
 {
     int thid = 0;

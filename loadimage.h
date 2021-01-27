@@ -5,7 +5,7 @@
 #include <png.h>
 #include "graphics.h"
 
-Image* bg;
+Image* bg[2];
 Image* bird[3];
 Image* ground;
 Image* pipes[100];
@@ -15,30 +15,34 @@ Image* score;
 void LoadImage()
 {
     char buffer[10][200];
+    sprintf(buffer[10], "img\\background.png");
+    bg[0] = loadImage(buffer[10]);
+    sprintf(buffer[11], "img\\background.png");
+    bg[1] = loadImage(buffer[11]);
+
+    sprintf(buffer[1], "img\\ground.png");
+    ground = loadImage(buffer[1]);
+    sprintf(buffer[2], "img\\restart.png");
+    restart = loadImage(buffer[2]);
+    sprintf(buffer[3], "img\\score.png");
+    score = loadImage(buffer[3]);
+
     char birdbf[3][200];
-    char pipebf[100][200];
-    sprintf(buffer[0], "img\\background.png");
-
-    for (int i = 1; i <= 3; i++)
-        sprintf(birdbf[i - 1], "img\\bird%s.png", i);
-
-    sprintf(buffer[2], "img\\ground.png");
-    for (int i = 0; i < 100; i++)
-
-        sprintf(pipebf[3], "img\\pipe.png");
-    sprintf(buffer[4], "img\\restart.png");
-    sprintf(buffer[5], "img\\score.png");
-
-    bg = loadImage(buffer[0]);
     for (int i = 0; i < 3; i++)
+    {
+        sprintf(birdbf[i], "img\\bird_%d.png", i + 1);
         bird[i] = loadImage(birdbf[i]);
+    }
 
-    ground = loadImage(buffer[2]);
+
+    char pipebf[100][200];
     for (int i = 0; i < 100; i++)
+    {
+        sprintf(pipebf[i], "img\\pipe.png");
         pipes[i] = loadImage(pipebf[i]);
+    }
 
-    restart = loadImage(buffer[4]);
-    score = loadImage(buffer[5]);
 }
+
 
 #endif
