@@ -7,6 +7,7 @@
 #include <stdio.h>
 #include <png.h>
 #include "graphics.h"
+#include "framebuffer.h"
 
 #include "callback.h"
 #include "loadimage.h"
@@ -25,7 +26,13 @@ int main(int argc, char *argv[])
     initGraphics();
     pspDebugScreenInit();
 
-    sceKernelSleepThread();
+    for (;;)
+    {
+        print(0, 0, 480, 272, bg, 0, 0);
+        sceDisplayWaitVblankStart();
+        flipScreen();
+    }
 
+    sceKernelSleepThread();
     return 0;
 }
