@@ -1,12 +1,12 @@
 TARGET = FlappyBird
-OBJS = main.o graphics.o framebuffer.o
+OBJS = main.o birdctrlr.o loadimage.o keyctrlr.o global.o graphics.o framebuffer.o
 INCDIR =
 CFLAGS = -O3 -G0 -Wall -mgp32  -mlong32 -g
 CXXFLAGS = $(CFLAGS) -fno-exceptions -fno-rtti
 ASFLAGS = $(CFLAGS)
 LIBDIR =
 LDFLAGS =
-LIBS= -lpspgum -lpsppower -lpspgu -lpng -lz -lm -lstdc++
+LIBS = -lpspgum -lpsppower -lpspgu -lpng -lz -lm -lstdc++
 EXTRA_TARGETS = EBOOT.PBP
 PSP_EBOOT_TITLE = FlappyBird
 PSP_EBOOT_ICON = NULL
