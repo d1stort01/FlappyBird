@@ -3,9 +3,15 @@
 #include "graphics.h"
 
 #include "loadimage.h"
-#include "global.h"
 
-void LoadImage();
+extern Image* bg[2];
+extern Image* bird[3];
+extern Image* ground[100];
+extern Image* pipes[100];
+extern Image* restart;
+extern Image* score;
+
+void LoadImage()
 {
     char buffer[10][200];
     sprintf(buffer[10], "img\\background.png");
@@ -20,10 +26,13 @@ void LoadImage();
         bird[i] = loadImage(birdbf[i]);
     }
 
-    /*
+    char gbf[100][200];
+    for (int i = 0; i < 100; i++)
+    {
+        sprintf(gbf[i], "img\\ground.png");
+        ground[i] = loadImage(gbf[i]);
+    }
 
-    sprintf(buffer[1], "img\\ground.png");
-    ground = loadImage(buffer[1]);
     sprintf(buffer[2], "img\\restart.png");
     restart = loadImage(buffer[2]);
     sprintf(buffer[3], "img\\score.png");
@@ -35,7 +44,5 @@ void LoadImage();
         sprintf(pipebf[i], "img\\pipe.png");
         pipes[i] = loadImage(pipebf[i]);
     }
-
-    */
 
 }

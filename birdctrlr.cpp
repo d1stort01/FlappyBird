@@ -11,9 +11,10 @@
 #include "framebuffer.h"
 
 #include "birdctrlr.h"
-#include "global.h"
 
 #define print blitAlphaImageToScreen
+
+extern Image* bird[3];
 
 void ClsBird::UI()
 {
