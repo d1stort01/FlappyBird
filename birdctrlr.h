@@ -19,19 +19,24 @@ private:
     int anim = 0;
     int bird_x = 183;
     int bird_y = 104;
-	int bird_t = 0;
-	int g = 1;
-	int flytime = 0;
+    int bird_t = 0;
+    float g = -0.25;
+    int jumpForce = 4;
+
 public:
+    int flyTime = 0;
     bool isStart = false;
     bool isFlying = false;
     bool isUI = true;
+    bool isWaiting = false;
+    bool isJumping = false;
 
     void UI();
     void BirdAnim();
     void StartGame();
     void Flying();
     void GetTime(int t);
+    void Jump();
 };
 
 #endif

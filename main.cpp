@@ -37,13 +37,12 @@ const int RTRIGGER = 12;
 
 SceCtrlData Key;
 
-Image* bg[2];
-Image* bird[3];
-Image* ground[100];
-Image* pipes[100];
-Image* restart;
-Image* score;
-
+Image *bg[2];
+Image *bird[3];
+Image *ground[100];
+Image *pipes[100];
+Image *restart;
+Image *score;
 
 int main(int argc, char *argv[])
 {
@@ -57,23 +56,67 @@ int main(int argc, char *argv[])
 
     int gametime = 0;
 
-
     for (float bg_anim = 480; bg_anim >= 0; bg_anim -= 0.5)
     {
+        sceCtrlReadBufferPositive(&Key, 1);
+
         gametime++;
 
         sprite.GetTime(gametime);
-        sprite.BirdAnim();
 
         // Print background
         PrintSky(bg_anim);
         PrintGround(gametime);
-        
 
-        sprite.UI();
+        /*
+
+        if (KeyDetection() == CIRCLE && sprite.isWaiting)
+        {
+            sprite.isFlying = true;
+            sprite.isUI = false;
+            sprite.isWaiting = false;
+        }
+
+        if (KeyDetection() == CIRCLE && sprite.isUI)
+        {
+            sprite.isUI = false;  
+            sprite.isStart = true;
+        }
+
+        if (sprite.isStart)
+            sprite.StartGame();
+        */
+        if (KeyDetection() == CIRCLE && sprite.isUI)
+        {
+            sprite.isUI = false;
+            sprite.isFlying = true;
+        }
+
+        if (sprite.isUI)
+            sprite.UI();
+
+        if (sprite.isFlying)
+        {
+
+            if (sprite.isJumping)
+            {
+                sprite.Jump();
+            }
+            else
+            {
+                sprite.Flying();
+            }
+            if (KeyDetection() == CIRCLE)
+            {
+                sprite.flyTime = 0;
+                sprite.isJumping = true;
+            }
+        }
 
         if (bg_anim == 0)
             bg_anim = 480;
+
+        sprite.BirdAnim();
 
         sceDisplayWaitVblankStart();
         flipScreen();

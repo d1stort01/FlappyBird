@@ -23,7 +23,6 @@ const int RTRIGGER = 12;
 
 int KeyDetection()
 {
-    sceCtrlReadBufferPositive(&Key, 1);
     if (Key.Buttons != 0)
     {
         if (Key.Buttons & PSP_CTRL_SQUARE)
