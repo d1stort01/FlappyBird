@@ -21,7 +21,7 @@ private:
     int bird_y = 104;
     int bird_t = 0;
     float g = -0.25;
-    int jumpForce = 4;
+    int jumpForce = 5;
 
 public:
     int flyTime = 0;

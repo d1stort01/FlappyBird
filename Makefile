@@ -1,5 +1,5 @@
 TARGET = FlappyBird
-OBJS = main.o birdctrlr.o pipectrlr.o loadimage.o keyctrlr.o backctrlr.o graphics.o framebuffer.o
+OBJS = main.o birdctrlr.o pipectrlr.o loadimage.o keyctrlr.o backctrlr.o collision.h graphics.o framebuffer.o
 INCDIR =
 CFLAGS = -O3 -G0 -Wall -mgp32  -mlong32 -g
 CXXFLAGS = $(CFLAGS) -fno-exceptions -fno-rtti

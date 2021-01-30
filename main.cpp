@@ -17,6 +17,7 @@
 #include "keyctrlr.h"
 #include "backctrlr.h"
 #include "pipectrlr.h"
+#include "collision.h"
 
 #define print blitAlphaImageToScreen
 
@@ -55,7 +56,8 @@ int main(int argc, char *argv[])
     vector<ClsPipe> p;
 
     ClsPipe first;
-    first.GetXY(480, rand() % 262 + 10);
+    first.GetXY(480, rand() % (91) + 80);
+    //first.GetXY(480, 80);
 
     p.push_back(first);
 
@@ -66,6 +68,8 @@ int main(int argc, char *argv[])
     LoadImage();
 
     int gametime = 0;
+
+    srand(time(NULL));
 
     for (float bg_anim = 480; bg_anim >= 0; bg_anim -= 0.5)
     {
@@ -132,7 +136,8 @@ int main(int argc, char *argv[])
         if (p.back().top_x < 320)
         {
             ClsPipe crt;
-            crt.GetXY(480, rand() % 200 + 20);
+            crt.GetXY(480, rand() % (91) + 100);
+            //crt.GetXY(480, 100);
             p.push_back(crt);
         }
 
