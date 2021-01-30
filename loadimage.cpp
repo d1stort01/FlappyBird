@@ -7,7 +7,8 @@
 extern Image* bg[2];
 extern Image* bird[3];
 extern Image* ground[100];
-extern Image* pipes[100];
+extern Image *pipe_top[100];
+extern Image *pipe_bottom[100];
 extern Image* restart;
 extern Image* score;
 
@@ -38,11 +39,13 @@ void LoadImage()
     sprintf(buffer[3], "img\\score.png");
     score = loadImage(buffer[3]);
 
-    char pipebf[100][200];
+    char pipetop[100][200],pipebottom[100][200];
     for (int i = 0; i < 100; i++)
     {
-        sprintf(pipebf[i], "img\\pipe.png");
-        pipes[i] = loadImage(pipebf[i]);
+        sprintf(pipetop[i], "img\\pipe_top.png");
+        pipe_top[i] = loadImage(pipetop[i]);
+        sprintf(pipebottom[i], "img\\pipe_bottom.png");
+        pipe_bottom[i] = loadImage(pipebottom[i]);
     }
 
 }

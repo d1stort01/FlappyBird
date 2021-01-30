@@ -6,6 +6,8 @@
 #include <pspgum.h>
 #include <stdio.h>
 #include <png.h>
+#include <vector>
+#include <time.h>
 #include "graphics.h"
 #include "framebuffer.h"
 
@@ -14,6 +16,7 @@
 #include "birdctrlr.h"
 #include "keyctrlr.h"
 #include "backctrlr.h"
+#include "pipectrlr.h"
 
 #define print blitAlphaImageToScreen
 
@@ -35,18 +38,26 @@ const int SELECT = 10;
 const int LTRIGGER = 11;
 const int RTRIGGER = 12;
 
+bool isPressDown = false;
 SceCtrlData Key;
 
 Image *bg[2];
 Image *bird[3];
 Image *ground[100];
-Image *pipes[100];
+Image *pipe_top[100];
+Image *pipe_bottom[100];
 Image *restart;
 Image *score;
 
 int main(int argc, char *argv[])
 {
     ClsBird sprite;
+    vector<ClsPipe> p;
+
+    ClsPipe first;
+    first.GetXY(480, rand() % 262 + 10);
+
+    p.push_back(first);
 
     SetupCallbacks();
     initGraphics();
@@ -60,15 +71,12 @@ int main(int argc, char *argv[])
     {
         sceCtrlReadBufferPositive(&Key, 1);
 
-        gametime++;
+        gametime += 1;
 
         sprite.GetTime(gametime);
 
         // Print background
         PrintSky(bg_anim);
-        PrintGround(gametime);
-
-        /*
 
         if (KeyDetection() == CIRCLE && sprite.isWaiting)
         {
@@ -79,19 +87,19 @@ int main(int argc, char *argv[])
 
         if (KeyDetection() == CIRCLE && sprite.isUI)
         {
-            sprite.isUI = false;  
+            sprite.isUI = false;
             sprite.isStart = true;
         }
 
         if (sprite.isStart)
             sprite.StartGame();
-        */
+        /*
         if (KeyDetection() == CIRCLE && sprite.isUI)
         {
             sprite.isUI = false;
             sprite.isFlying = true;
         }
-
+        */
         if (sprite.isUI)
             sprite.UI();
 
@@ -106,16 +114,42 @@ int main(int argc, char *argv[])
             {
                 sprite.Flying();
             }
-            if (KeyDetection() == CIRCLE)
+            if (KeyDetection() == CIRCLE && !isPressDown)
             {
+                isPressDown = true;
                 sprite.flyTime = 0;
                 sprite.isJumping = true;
+            }
+            else
+            {
+                isPressDown = false;
             }
         }
 
         if (bg_anim == 0)
             bg_anim = 480;
 
+        if (p.back().top_x < 320)
+        {
+            ClsPipe crt;
+            crt.GetXY(480, rand() % 200 + 20);
+            p.push_back(crt);
+        }
+
+        if (p.front().top_x < -60)
+        {
+            p.erase(p.begin());
+        }
+
+        for (int i = 0; i < p.size(); i++)
+        {
+            p.at(i).Update();
+            p.at(i).PrintPipe(i, i);
+        }
+
+        //print(0, 0, 56, 272, pipe_top[0], 100, -200);
+
+        PrintGround(gametime);
         sprite.BirdAnim();
 
         sceDisplayWaitVblankStart();

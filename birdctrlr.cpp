@@ -9,7 +9,6 @@
 #include <math.h>
 #include "graphics.h"
 #include "framebuffer.h"
-
 #include "birdctrlr.h"
 
 #define print blitAlphaImageToScreen
@@ -64,10 +63,10 @@ void ClsBird::GetTime(int t)
 
 void ClsBird::Jump()
 {
-    float tmp = jumpForce + (g - 1.5) * flyTime;
+    float tmp = jumpForce - 2 * flyTime;
     if (tmp <= 0)
     {
-        //tmp = 0;
+        tmp = 0;
         isJumping = false;
         flyTime = 0;
     }
