@@ -145,7 +145,7 @@ int main(int argc, char *argv[])
         }
         for (int i = 0; i < p.size(); i++)
         {
-            if (i >= 3)
+            if (i >= 2)
                 break;
             if (sprite.CollisionD(p.at(i).top_x, 0, 56, 272 + p.at(i).top_y) ||
                 sprite.CollisionD(p.at(i).bottom_x, p.at(i).bottom_y, 56, 272 - p.at(i).bottom_y - 50))
