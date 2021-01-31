@@ -97,13 +97,7 @@ int main(int argc, char *argv[])
 
         if (sprite.isStart)
             sprite.StartGame();
-        /*
-        if (KeyDetection() == CIRCLE && sprite.isUI)
-        {
-            sprite.isUI = false;
-            sprite.isFlying = true;
-        }
-        */
+
         if (sprite.isUI)
             sprite.UI();
 
@@ -122,40 +116,65 @@ int main(int argc, char *argv[])
             {
                 isPressDown = true;
                 sprite.flyTime = 0;
+
                 sprite.isJumping = true;
             }
             else
             {
                 isPressDown = false;
             }
+
+            if (p.back().top_x < 320)
+            {
+                ClsPipe crt;
+                crt.GetXY(480, rand() % (91) + 100);
+                //crt.GetXY(480, 100);
+                p.push_back(crt);
+            }
+
+            if (p.front().top_x < -56)
+            {
+                p.erase(p.begin());
+            }
+
+            for (int i = 0; i < p.size(); i++)
+            {
+                p.at(i).Update();
+                p.at(i).PrintPipe(i, i);
+            }
         }
-
-        if (bg_anim == 0)
-            bg_anim = 480;
-
-        if (p.back().top_x < 320)
-        {
-            ClsPipe crt;
-            crt.GetXY(480, rand() % (91) + 100);
-            //crt.GetXY(480, 100);
-            p.push_back(crt);
-        }
-
-        if (p.front().top_x < -60)
-        {
-            p.erase(p.begin());
-        }
-
         for (int i = 0; i < p.size(); i++)
         {
-            p.at(i).Update();
-            p.at(i).PrintPipe(i, i);
-        }
+            if (i >= 3)
+                break;
+            if (sprite.CollisionD(p.at(i).top_x, 0, 56, 272 + p.at(i).top_y) ||
+                sprite.CollisionD(p.at(i).bottom_x, p.at(i).bottom_y, 56, 272 - p.at(i).bottom_y - 50))
+            {
+                PrintGround(gametime);
+                sprite.BirdAnim();
+                sceDisplayWaitVblankStart();
+                flipScreen();
+                for (int i = 0;;)
+                {
+                    sceCtrlReadBufferPositive(&Key, 1);
+                    if (KeyDetection() == CROSS)
+                    {
+                        p.clear();
+                        sprite.Initialization();
+                        sprite.isWaiting = true;
 
-        //print(0, 0, 56, 272, pipe_top[0], 100, -200);
+                        break;
+                    }
+                    i++;
+                }
+            }
+        }
 
         PrintGround(gametime);
         sprite.BirdAnim();
+
+        if (bg_anim == 0)
+            bg_anim = 480;
 
         sceDisplayWaitVblankStart();
         flipScreen();

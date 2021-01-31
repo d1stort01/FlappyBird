@@ -10,6 +10,7 @@
 #include "graphics.h"
 #include "framebuffer.h"
 #include "birdctrlr.h"
+#include "collision.h"
 
 #define print blitAlphaImageToScreen
 
@@ -35,7 +36,7 @@ void ClsBird::BirdAnim()
 
 void ClsBird::StartGame()
 {
-    if (bird_x > 92)
+    if (bird_x > 60)
     {
         bird_y = 104 + 5 * sin(0.12 * bird_t);
         bird_x -= 1;
@@ -72,4 +73,27 @@ void ClsBird::Jump()
     }
     bird_y -= tmp;
     flyTime++;
+}
+
+bool ClsBird::CollisionD(int x, int y, int w, int h)
+{
+    //print(0, 0, 34, 24, bird[0], x, y);
+    //print(0, 0, 34, 24, bird[0], x + w, y + h);
+    int bx = bird_x, by = bird_y, bw = 34, bh = 24;
+    if (RectColl(x, y, w, h, bx, by, bw, bh))
+    {
+        if (CircleColl(bx + bw / 2, by + bh / 2, bh / 2, x, y, w, h) || RectColl(bx + 1, by + 5, 16, 7, x, y, w, h))
+            return true;
+    }
+    return false;
+}
+
+void ClsBird::Initialization()
+{
+    flyTime = 0;
+    isStart = false;
+    isFlying = false;
+    isUI = true;
+    isWaiting = false;
+    isJumping = false;
 }

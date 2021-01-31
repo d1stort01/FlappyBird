@@ -37,6 +37,8 @@ public:
     void Flying();
     void GetTime(int t);
     void Jump();
+    bool CollisionD(int x, int y, int w, int h);
+    void Initialization();
 };
 
 #endif
